@@ -22,6 +22,7 @@ Het dashboard hoort bij Private Office en heet naar de gebruiker gewoon "je dash
 
 - De inrichting is gedaan: de links in Instellingen, Databases van het profiel bestaan (stap 2 van `references/start.md`). Zonder die links: doe eerst stap 2.
 - De weergaven kloppen: loop "Weergaven nakijken en herstellen" in `references/notion-structuur.md` na, ook bij het bijwerken naar een nieuwe versie. Het dashboard leest alleen weergaven, zodat het niet meetelt voor de limiet van Notion.
+- Taken heeft een datumveld **Later bekeken op**. Daarin onthoudt het dashboard dat ze een taak op Later zette. Ontbreekt het, voeg het na akkoord toe; zonder dat veld onthoudt alleen haar eigen browser het.
 - De Notion-connector staat aan. De agendaconnector alleen als er agenda's in Mijn agenda's staan.
 
 ## Stap 1: CONFIG invullen
@@ -60,6 +61,11 @@ Lees het HTML-bestand en zoek het blok tussen `// ===================== INSTELLI
 | `links.finance` | de link van de pagina Mijn geld (Instellingen, Databases), voor het blok Zo staan je cijfers ervoor. Bestaat de pagina nog niet, dan maakt stap 6 van de inrichting of de geldstap hem aan; zet de link er dan alsnog in |
 | `aanbodKleuren`, `omslagen` | leeg laten: elk aanbod krijgt vanzelf een vaste kleur en elk doel een band met een icoon. Kleuren alleen invullen als ze dezelfde wil als in Notion, per aanbod `"Naam": "blue"` |
 | `agent`, `agents` | standaard laten: zo heten de AI-agents in de uitleg bij lege blokken |
+| `werkweek` | uit Mijn week in het profiel: `dagen` zijn de dagen waarop ze werkt (`"ma"` t/m `"zo"`), `einde` is het hele uur waarop ze meestal stopt. Daarmee rekent Week uit of haar taken passen. Staat het er niet: standaard laten (maandag t/m vrijdag, tot 17 uur) |
+| `uren` | standaard true: tijd bij taken en in Week. Wil ze geen uren zien, zet dan false: ze ziet alleen aantallen taken, de timer blijft werken |
+| `takenTab`, `menuKort` | standaard true laten: het tabblad Taken, en onder Planning de twee pagina's Dag en week en Maand tot jaar. Op verzoek false: geen tabblad Taken, of vijf losse pagina's |
+| `start` | standaard leeg: het dashboard opent op Overzicht. Wil ze met iets anders beginnen: "taken", "dag" of "week" |
+| `ligt` | standaard laten: een taak zonder dag komt na 14 dagen terug, na Later 28 dagen rust, drie per week |
 | `eigen` | altijd leeg laten (`{}`). Dit is voor de maker van het dashboard; de koperversie heeft die onderdelen niet |
 | `omzetSplitsing` | staat op Finance, zoom Jaar. Standaard uit. Alleen aanzetten als de gebruiker zowel klantwerk als eigen producten verkoopt en dat wil zien: vul dan de Aanbod-opties per groep |
 
@@ -82,7 +88,7 @@ Vraag na het openen of ze haar periodes en taken ziet. Ziet ze "Je dashboard is 
 
 ## Overzicht
 
-Het dashboard opent op het blad Overzicht, bewust rustig: haar koers, het omzetdoel en het doel van dit kwartaal bovenaan, een paar tegels (omzet van deze maand, CRM of de pijplijn, wat nog binnen te halen is, afspraken van vandaag, werk zonder doel), de lopende en stilgevallen projecten, de komende zeven dagen, en daaronder de leefregels en de sfeerbeelden. De tegels vullen zich na de jaarsessie en de maandsessies. Zonder jaarplan staat er alleen dat het jaar aan de beurt is.
+Het dashboard opent op het blad Overzicht (of op het blad uit `start`), bewust rustig: haar koers, het omzetdoel en het doel van dit kwartaal bovenaan, een paar tegels (omzet van deze maand, CRM of de pijplijn, wat nog binnen te halen is, afspraken van vandaag, werk zonder doel), de lopende en stilgevallen projecten, de komende zeven dagen, en daaronder de leefregels en de sfeerbeelden. De tegels vullen zich na de jaarsessie en de maandsessies. Zonder jaarplan staat er alleen dat het jaar aan de beurt is.
 
 **Instellingen in het dashboard.** Met het tandwiel past ze zelf haar koers aan, kiest ze de achtergrond van haar banners (een sfeerfoto, een kleur of een eigen foto), en vindt ze de vervallen taken terug, met de reden en een knop om ze terug te zetten. Die keuzes blijven in die browser; op een ander apparaat kiest ze opnieuw. Thema's en lettertypes zijn er niet.
 
@@ -92,7 +98,16 @@ Leefregels en sfeerbeelden staan niet in Notion maar in CONFIG. Bied ze na het n
 
 **Sfeerbeelden.** Vraag haar drie tot zes eigen foto's in de chat te zetten (waar ze het voor doet: vrije tijd, een plek, de mensen om wie het gaat), met per foto een kort label van een paar woorden. Alleen foto's van haarzelf of waar ze de rechten van heeft; zoek of maak er geen. Een artifact laadt geen losse links, dus elke foto gaat als data:-uri in `sfeer`: `{ src: "data:image/jpeg;base64,...", label: "..." }`. Maak elke foto eerst klein (liggend, ongeveer 800 pixels breed, jpeg, zo dat hij onder 150 kB blijft), anders wordt het dashboard traag. Kun je niet verkleinen, neem dan alleen foto's die al onder 300 kB zijn en zeg welke je overslaat. Laat de labels zien en schrijf na akkoord.
 
+## Taken
+
+Alles wat openstaat in één lijst: te laat, gepland, zonder dag en op Wacht. Bij elke taak staat het project, of zonder project het doel. Met Vervallen haalt ze een taak weg die niet meer hoeft; hij blijft terug te zetten bij Instellingen. Werkt ze met anderen (Wie pakt dit op), dan kiest ze hier per persoon.
+
+**Deze liggen al even.** Per week drie taken die langer dan twee weken geen dag hebben, of op Wacht staan. Ze geeft een dag, kiest Later (vier weken rust, in Later bekeken op) of laat de taak vervallen. Er wordt niets vanzelf ingepland of weggehaald.
+
 ## De week plannen in het dashboard
+
+**Klopt je week?** Op Week staat of haar taken passen in de tijd die overblijft na haar afspraken, en hoe dat zich verhoudt tot wat ze de laatste weken afkreeg. Dat werkt ook zonder weekplan. Het dashboard rekent met een vast deel van de werkdag uit `werkweek`; het weekplan in de chat rekent met de buffer uit haar profiel. De uitkomsten kunnen dus iets verschillen. Doel van de week en Bewust niet doen staan niet als blok op Week.
+
 
 Op het weekbord staat Plan week. Daarmee doet ze de week in vijf stappen: terugblik op de vorige week, een paar vragen, een voorstel per dag en vastleggen. Het dashboard zet de weekpagina, de Do-datums, de vaste taken van die week en de terugblik in Notion, in dezelfde vorm als het weekplan in de chat. Taken van een ander plant het niet in; een vaste taak van een ander zet het wel klaar, met de naam erbij. Er staat niets in Notion voordat ze op vastleggen klikt.
 
@@ -102,7 +117,7 @@ Op Jaar staan de vier kwartalen naast elkaar: waar elk kwartaal om draait (Kwart
 
 ## Projecten
 
-Per project ziet ze hoelang het loopt, of het uitloopt (Project Datum tegenover Eerst gepland) en of het stilligt. Ze kiest zelf tussen kaarten en een lijst. Doelen en het jaar staan op kaarten. Links naar Notion staan er niet op: alles is in het dashboard aan te passen.
+Projecten staan standaard per doel bij elkaar, met een ring voor wat er al klaar is. Een project zonder doel staat onderaan; daar kiest ze zelf het doel. Per project ziet ze hoelang het loopt, of het uitloopt (Project Datum tegenover Eerst gepland) en of het stilligt. Ze kiest zelf tussen per doel, kaarten en een lijst. Doelen en het jaar staan op kaarten. Links naar Notion staan er niet op: alles is in het dashboard aan te passen.
 
 ## Timer
 
@@ -137,6 +152,7 @@ Alleen als er in Wie pakt dit op een naam staat die niet haar eigen naam is (`na
 - Ze staan in het dichtgeklapte blok **Bij je team**, onderaan het dag- en weekbord, met de naam op elke taak en een filter per persoon zodra er meer dan één naam is. Afvinken en verplaatsen kan daar gewoon.
 - Onder een project staan ze tussen de andere taken, met de naam erbij. Bij de voortgang van een project of doel tellen ze mee: het werk is af, wie het ook deed.
 - `naam` moet kloppen: staat haar eigen naam als keuze in Wie pakt dit op, dan herkent het dashboard die taken daaraan als van haarzelf.
+- Op het tabblad Taken staat iedereen, met een keuze per persoon.
 - Er is geen eigen dashboard per teamlid.
 
 ## Financebord
@@ -183,6 +199,6 @@ De gebruiker zegt "werk mijn dashboard bij", meestal na een nieuwe versie van de
 
 Het nieuwe bestand is `assets/planning-dashboard.html` uit de plugin, nadat ze de plugin heeft bijgewerkt (Update). Maak er een kopie van, lees eerst de CONFIG uit het artifact van de gebruiker, zet die waarden over in de kopie en publiceer het als nieuwe versie van hetzelfde artifact, zodat de link blijft werken.
 
-**Sleutels die nieuw of weg zijn.** Een nieuwe sleutel krijgt zijn standaard. Komt ze van 0.35.0 of ouder, vul dan ook in, na akkoord: `areas`, `areaStandaard`, `klantenArea` en, met Moneybird, `omzetBron`. Heeft haar CRM nog geen veld Doorgestuurd door, stel dan voor het toe te voegen (tekst), of zet `crm.velden.doorwie` op "". `stijl` bestaat niet meer: niet overzetten. Kijk ook of het artifact alle rechten uit stap 2 heeft.
+**Sleutels die nieuw of weg zijn.** Een nieuwe sleutel krijgt zijn standaard. Komt ze van 0.35.0 of ouder, vul dan ook in, na akkoord: `areas`, `areaStandaard`, `klantenArea` en, met Moneybird, `omzetBron`. Komt ze van 0.38.0 of ouder, vul dan ook `werkweek` in vanuit Mijn week, vraag of ze uren wil zien (`uren`), en kijk of Taken het veld Later bekeken op heeft. Heeft haar CRM nog geen veld Doorgestuurd door, stel dan voor het toe te voegen (tekst), of zet `crm.velden.doorwie` op "". `stijl` bestaat niet meer: niet overzetten. Kijk ook of het artifact alle rechten uit stap 2 heeft.
 
 **Eigen aanpassingen gaan mee.** Zoek vóór het publiceren in haar artifact op `EIGEN AANPASSING` en lees de regel Eigen aanpassingen dashboard in het profiel. Zet elke aanpassing over in de kopie. Zit het intussen standaard in het dashboard, laat haar eigen versie dan weg. Past de code niet meer, bouw hem dan opnieuw vanuit haar wens in het profiel. Vertel vóór het publiceren in een korte lijst wat meegaat, wat nu standaard is en wat niet lukte, en publiceer pas na akkoord als er iets wegvalt.
