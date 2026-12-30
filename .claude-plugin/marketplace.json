@@ -1,0 +1,14 @@
+{
+  "name": "sophie-justine-private-office",
+  "owner": {
+    "name": "Sophie Justine"
+  },
+  "plugins": [
+    {
+      "name": "sj-private-office",
+      "source": "./plugins/sj-private-office",
+      "description": "Private Office, de jaarplanner met AI-agents die je doelen omzetten in acties. Je Chief of Staff plant met jou je jaar, kwartaal en maand, je Office Manager je week en je dag, en je Sales Manager houdt je leads bij, in je eigen Notion en teruggerekend vanuit je doelen. Met je geld erbij (omzet, kosten en btw) en je dashboard.",
+      "version": "0.38.0"
+    }
+  ]
+}
