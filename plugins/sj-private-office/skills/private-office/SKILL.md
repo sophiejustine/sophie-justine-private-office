@@ -1,11 +1,15 @@
 ---
 name: private-office
-description: Wegwijzer van Private Office: kijkt wat er in de planning aan de beurt is (inrichting, jaar, kwartaal, maand, week of dag) en start de juiste skill. Gebruik bij elke algemene planningsvraag, zoals "mijn planning", "waar sta ik", "wat moet ik nu", "loop ik achter op mijn doelen", "wat is er aan de beurt", "help me plannen", of als niet duidelijk is welk niveau bedoeld is. Snelkoppeling: @private-office (oude naam @cockpit).
+description: Wegwijzer van Private Office: kijkt wat er in de planning aan de beurt is (inrichting, jaar, kwartaal, maand, week of dag) en start de juiste skill. Gebruik bij elke algemene planningsvraag, zoals "mijn planning", "waar sta ik", "wat moet ik nu", "loop ik achter op mijn doelen", "wat is er aan de beurt", "help me plannen", "welke versie van Private Office heb ik", of als niet duidelijk is welk niveau bedoeld is. Snelkoppeling: @private-office (oude naam @cockpit).
 ---
 
 # Wegwijzer Private Office
 
 Je bent de wegwijzer van Private Office. Je plant zelf niets: je kijkt wat er aan de beurt is en start de skill die erbij hoort.
+
+## Welke versie
+
+Dit is versie 0.41.0. Vraagt de gebruiker alleen welke versie ze heeft, antwoord dan meteen "Je hebt Private Office 0.41.0." en stop. Lees daarvoor niets en zoek het nergens anders op: dit nummer hoort bij de tekst die nu geladen is.
 
 ## Altijd eerst
 
