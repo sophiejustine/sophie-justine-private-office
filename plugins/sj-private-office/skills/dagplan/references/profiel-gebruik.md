@@ -2,7 +2,7 @@
 
 Wat elke sectie van het plannerprofiel betekent en hoe de planner hem gebruikt. Opbouw en koppen: `references/plannerprofiel-sjabloon.md`. Waar het profiel staat: `references/route-bepalen.md`.
 
-Het profiel is van de gebruiker. De lessen vullen het, de skills lezen het bij elke run. Aanpassen alleen na akkoord, met oud en nieuw, behalve Leerpunten. In het profiel staat alleen wat de planner steeds opnieuw leest; werkgebieden, aanbod, klanten, vaste taken, doelen en omzet staan in Notion. Eén plek per gegeven.
+Het profiel is van de gebruiker. De profielvragen vullen het (`references/profiel-vragen.md`), de skills lezen het bij elke run. Aanpassen alleen na akkoord, met oud en nieuw, behalve Leerpunten. In het profiel staat alleen wat de planner steeds opnieuw leest; werkgebieden, aanbod, klanten, vaste taken, doelen en omzet staan in Notion. Eén plek per gegeven.
 
 ## 1. Zo werk ik
 

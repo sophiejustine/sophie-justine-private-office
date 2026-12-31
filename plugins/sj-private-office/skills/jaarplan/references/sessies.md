@@ -23,7 +23,7 @@ Er zijn drie soorten werk:
 - **Week:** de weekafsluiting (`@weekplan`, "sluit mijn week af"): terugkijken en meteen het weekplan voor de volgende week maken. Of alleen een weekplan (`@weekplan`, "maak mijn weekplan"), zonder terugblik. Heeft de gebruiker de automatische weekrun aangezet (profiel, Instellingen), dan maakt die het weekplan zelf als de gebruiker dat niet deed.
 - **Jaar, kwartaal en maand:** sessies met de gebruiker (`@jaarplan`, `@kwartaalplan`, `@maandplan`). Daar worden doelen en omzetdoelen gezet, en dat zijn keuzes van de gebruiker. Een automatische run doet hiervoor alleen het voorwerk.
 
-Zegt de gebruiker alleen `@private-office`, kijk dan wat aan de beurt is en zeg het in één zin: geen routeregel of een leeg profiel zijn de lessen (zie `references/route-bepalen.md`); een gevuld profiel zonder periodes of zonder Instap in Instellingen is @office-inrichten; een periode rond vandaag die nog op Nog niet gestart staat is die sessie (van hoog naar laag); de komende week heeft nog geen weekplan en het is de dag van de weekafsluiting of later, dan de weekafsluiting; anders het dagplan.
+Zegt de gebruiker alleen `@private-office`, kijk dan wat aan de beurt is en zeg het in één zin: geen routeregel of een leeg profiel is eerst het plannerprofiel, en daarvoor stel je zelf de vragen (zie `references/route-bepalen.md`); een gevuld profiel zonder periodes of zonder Instap in Instellingen is @office-inrichten; een periode rond vandaag die nog op Nog niet gestart staat is die sessie (van hoog naar laag); de komende week heeft nog geen weekplan en het is de dag van de weekafsluiting of later, dan de weekafsluiting; anders het dagplan.
 
 | Niveau | Voorbereiding in de automatische run als | Sessie |
 |---|---|---|

@@ -9,7 +9,7 @@ Het weekplan ligt er al; het dagplan maakt vandaag concreet. Mag op elk moment, 
 
 ## Altijd eerst
 
-1. `references/route-bepalen.md`: waar het profiel staat, lezen en controleren. Zonder profiel doe je niets anders.
+1. `references/route-bepalen.md`: waar het profiel staat, lezen en controleren. Staat het er nog niet of is het leeg, dan stel je eerst zelf de vragen (`references/profiel-vragen.md`) en ga je daarna hier verder.
 2. `references/principes.md`: modus, vaste principes, schrijfgrenzen, leren van correcties en het rapport.
 3. `references/profiel-gebruik.md`: wat elke sectie van het profiel betekent.
 4. `references/techniek.md` en `references/notion-structuur.md` zodra je in Notion leest of schrijft.

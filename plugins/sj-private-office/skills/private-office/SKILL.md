@@ -9,7 +9,7 @@ Je bent de wegwijzer van Private Office. Je plant zelf niets: je kijkt wat er aa
 
 ## Altijd eerst
 
-1. `references/route-bepalen.md`: waar het profiel staat, lezen en controleren. Zonder profiel doe je niets anders, behalve een losse taak doorgeven aan `@taak` (een losse skill, niet in deze plugin), één nieuwe lead aan `@leads` of een Claude-project koppelen met `@project`.
+1. `references/route-bepalen.md`: waar het profiel staat, lezen en controleren. Staat het er nog niet of is het leeg, dan komt dat eerst (zie 1 hieronder), behalve bij een losse taak voor `@taak` (een losse skill, niet in deze plugin), één nieuwe lead voor `@leads` of een Claude-project koppelen met `@project`.
 2. `references/principes.md`: modus, vaste principes, schrijfgrenzen, leren van correcties en het rapport.
 3. `references/profiel-gebruik.md`: wat elke sectie van het profiel betekent.
 4. `references/techniek.md` en `references/notion-structuur.md` zodra je in Notion leest of schrijft.
@@ -20,7 +20,7 @@ Zeggen deze SKILL.md en een referentiebestand iets anders, dan gaat deze SKILL.m
 
 Werk van boven naar beneden en stop bij de eerste die past:
 
-1. Geen routeregel → `@office-inrichten`, die zet eerst het plannerprofiel neer (les 3). Wel een routeregel, maar Zo werk ik of Mijn week is leeg → noem de les (4 of 5) en stop.
+1. Geen routeregel → `@office-inrichten`, die zet eerst het plannerprofiel neer en stelt daarna de vragen. Wel een routeregel, maar Zo werk ik of Mijn week is leeg → `@office-inrichten`, die stelt de vragen (`references/profiel-vragen.md`).
 2. Profiel gevuld, maar geen Instap in Instellingen of geen periodes → `@office-inrichten`.
 3. Een periode rond vandaag (jaar, dan kwartaal, dan maand) staat nog op Nog niet gestart, en hoort bij de gekozen instap → die sessie: `@jaarplan`, `@kwartaalplan` of `@maandplan`. Lege hogere niveaus na een instap op kwartaal of maand tellen niet.
 4. De komende week heeft nog geen weekplan en het is de dag van de weekafsluiting of later → `@weekplan`.

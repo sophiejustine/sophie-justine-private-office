@@ -1,6 +1,6 @@
 # Sjabloon plannerprofiel
 
-Zo ziet het plannerprofiel eruit op allebei de plekken: het bestand uit de routeregel (route mappen, standaard `Areas/Office/Planning/plannerprofiel.md`) of de pagina ⚙️ Mijn plannerprofiel (route Notion). Dezelfde koppen, dezelfde volgorde. office-inrichten zet het neer (`references/profiel-neerzetten.md`), de lessen vullen het, de skills lezen het. Bestaat de pagina nog niet, dan maakt office-inrichten hem aan. Dit sjabloon is de enige plek waar de opbouw staat. Verandert de opbouw, dan gaat de profielversie omhoog en werkt office-inrichten bestaande profielen bij.
+Zo ziet het plannerprofiel eruit op allebei de plekken: het bestand uit de routeregel (route mappen, standaard `Areas/Office/Planning/plannerprofiel.md`) of de pagina ⚙️ Mijn plannerprofiel (route Notion). Dezelfde koppen, dezelfde volgorde. office-inrichten zet het neer (`references/profiel-neerzetten.md`), de profielvragen vullen het (`references/profiel-vragen.md`), de skills lezen het. Bestaat de pagina nog niet, dan maakt office-inrichten hem aan. Dit sjabloon is de enige plek waar de opbouw staat. Verandert de opbouw, dan gaat de profielversie omhoog en werkt office-inrichten bestaande profielen bij.
 
 Regels:
 - Onder elke kop staat één uitlegregel (in Notion grijs, in het bestand als citaat). Die laat je staan; de inhoud komt eronder.
@@ -22,7 +22,7 @@ Profielversie: 5
 > Hoe jij werkt en plant. De planner leest dit bij elke vraag; je planning zelf staat in Notion. Aanpassen kan altijd: zeg het in de chat.
 
 ## 1. Zo werk ik
-> Hoe jij werkt en plant, in je eigen woorden. Gevuld in les 4.
+> Hoe jij werkt en plant, in je eigen woorden.
 
 ### Wat ik doe
 ### Waar ik de mist in ga
@@ -37,7 +37,7 @@ Profielversie: 5
 ### Mijn planningsregels
 
 ## 2. Mijn week
-> Wanneer je werkt en hoe vol een dag mag. Gevuld in les 5.
+> Wanneer je werkt en hoe vol een dag mag.
 
 - Werkdagen en werktijden:
 - Eindtijd: [na deze tijd plant de planner niets meer]
@@ -52,17 +52,17 @@ Profielversie: 5
 - Mijn dagplan: [ochtend (voor vandaag) of dagafsluiting (eind van de dag, voor morgen)]
 
 ## 3. Mijn agenda's
-> Per agenda wat de planner ermee doet. Gevuld in les 5.
+> Per agenda wat de planner ermee doet.
 
 | Agenda | Rol | Mag de planner erin schrijven |
 |---|---|---|
 | [naam] | [telt mee, klantwerk, vrij of negeren] | [nee of ja] |
 
 ## 4. Mijn grenzen
-> Wat de planner nooit mag of altijd vrij moet houden. Gevuld in les 5.
+> Wat de planner nooit mag of altijd vrij moet houden.
 
 ## 5. Mijn eigen documenten
-> Documenten waar de planner meer over jou uit mag halen. Alleen lezen. Gevuld in les 5, aanvullen mag altijd.
+> Documenten waar de planner meer over jou uit mag halen. Alleen lezen. Aanvullen mag altijd.
 
 ## 6. Instellingen
 > Techniek voor de planner. Gevuld door @office-inrichten.

@@ -1,12 +1,12 @@
 # Inrichten: Notion klaarzetten
 
-Gebruikt door office-inrichten, nadat het profiel is neergezet (`references/profiel-neerzetten.md`). Het profiel is gevuld in de lessen. Hier zet je Notion klaar zodat de planner kan terugrekenen: werkgebieden, aanbod, klanten, met wie je samenwerkt, vaste taken, je geld en periodes. Wat je hier vraagt, gaat naar Notion, niet naar het profiel. Altijd met de gebruiker erbij, nooit in een geplande run. Reken op drie kwartier. Zeg dat aan het begin, en dat stoppen halverwege kan: wat is vastgelegd blijft staan, en de volgende keer ga je verder waar het was.
+Gebruikt door office-inrichten, nadat het profiel is neergezet (`references/profiel-neerzetten.md`). Het profiel is dan al gevuld met de profielvragen. Hier zet je Notion klaar zodat de planner kan terugrekenen: werkgebieden, aanbod, klanten, met wie je samenwerkt, vaste taken, je geld en periodes. Wat je hier vraagt, gaat naar Notion, niet naar het profiel. Altijd met de gebruiker erbij, nooit in een geplande run. Reken op drie kwartier. Zeg dat aan het begin, en dat stoppen halverwege kan: wat is vastgelegd blijft staan, en de volgende keer ga je verder waar het was.
 
 Per stap: zeggen welke stap het is, een voorstel doen, na akkoord meteen wegschrijven.
 
 ## Stap 1: wat er al staat
 
-1. Route bepalen volgens `references/route-bepalen.md`. Zonder Zo werk ik en Mijn week stop je en noem je de les.
+1. Route bepalen volgens `references/route-bepalen.md`. Zijn Zo werk ik of Mijn week leeg, stel dan eerst de vragen uit `references/profiel-vragen.md` (volledig) en ga daarna door met stap 2. Wil ze nu alleen iets klaarzetten waar haar profiel niet voor nodig is (de databaselinks, de periodes of het dashboard) en het profiel later vullen, dan mag dat: doe alleen dat deel.
 2. Staat Instap al in Instellingen en bestaan er periodes, dan is de inrichting al gedaan. Vraag of er iets bij moet (een werkgebied, een klant, een aanbod, iemand met wie ze samenwerkt, een vaste taak, je geld, je leads). Doe dan alleen die stap. Ontbreekt de regel Geld in Instellingen (inrichting van vóór 0.13.0), bied dan stap 6 aan. Ontbreekt de regel Samenwerken, stel dan die ene vraag uit stap 4.
 
 ## Stap 2: de databases vinden
@@ -85,4 +85,4 @@ Bied aan haar dashboard neer te zetten: het laat haar planning uit Notion zien, 
 
 ## Stap 12: door naar de eerste sessie
 
-Rapport volgens `references/principes.md`. Start daarna geen sessie. Sluit af met de volgende stap in de lessen: heeft ze al een planning ergens anders (een andere Notion-database of een andere tool), dan eerst die overzetten (les 7), zodat de eerste sessie al haar open werk ziet. Daarna, of als er niets over te zetten is, de eerste sessie (les 8).
+Rapport volgens `references/principes.md`. Start daarna geen sessie. Vraag of ze al een planning ergens anders heeft (een andere Notion-database of een andere tool). Zo ja, zet die dan eerst over, zodat de eerste sessie al haar open werk ziet: lees hem, laat zien wat er nog open staat, vraag wat mee moet en zet dat na haar ja in Taken, op Inbox en met alleen een deadline die er al stond. Zoek eerst of een taak er al in staat. De oude lijst blijft staan. Kun je er niet bij, vraag haar dan de lijst in de chat te plakken. Daarna, of als er niets over te zetten is, noem je de eerste sessie van haar instap ("plan mijn jaar", "plan mijn kwartaal" of "plan mijn maand").

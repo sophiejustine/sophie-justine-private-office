@@ -39,7 +39,7 @@ Zo werk ik (profiel, sectie 1; in oudere profielen Mijn Dagkompas) zegt hoe deze
 - **Groeien en krimpen:** werk dat moet groeien krijgt na de doeltijd als eerste ruimte. Werk dat moet krimpen begrens je; groeit het toch, zeg het in de weekafsluiting.
 - **Wat ik doorschuif:** plan het in kleine, vaste stukken (een half uur tot een uur, vaker per week), nooit als één grote taak.
 - **Een geslaagde week:** de eerste vraag in de weekafsluiting, vóór de cijfers: voldeed deze week daaraan?
-Is Zo werk ik helemaal leeg, dan plan je niet (zie stap 3 in `references/route-bepalen.md`). Ontbreekt er een deel, plan dan met de standaarden van deze skill en stel in de eerstvolgende weekafsluiting één ontbrekende vraag. Een antwoord dat de gebruiker in een sessie geeft en dat Zo werk ik verandert, stel je voor in het profiel bij te werken.
+Is Zo werk ik helemaal leeg, dan stel je eerst zelf de vragen (zie stap 3 in `references/route-bepalen.md`). Ontbreekt er een deel, plan dan met de standaarden van deze skill en stel in de eerstvolgende weekafsluiting één ontbrekende vraag. Een antwoord dat de gebruiker in een sessie geeft en dat Zo werk ik verandert, stel je voor in het profiel bij te werken.
 
 ## Inplannen: Do-datum en status, de deadline blijft
 

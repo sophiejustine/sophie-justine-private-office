@@ -18,7 +18,7 @@ Het dashboard hoort bij Private Office en heet naar de gebruiker gewoon "je dash
 
 ## Wat er al moet staan
 
-- Het bestand. Neem `assets/planning-dashboard.html` uit de map van office-inrichten en maak er een kopie van op een werkplek; je vult alleen de kopie in. Controleer dat het het dashboard is: de titel "Je dashboard · Private Office" en het blok INSTELLINGEN. Werk nooit met een ander bestand en bouw het dashboard nooit zelf na. Kun je het bestand niet openen (oudere versie van de plugin), vraag haar dan het bestand uit de academie in de chat te zetten, bij de les over het dashboard.
+- Het bestand. Neem `assets/planning-dashboard.html` uit de map van office-inrichten en maak er een kopie van op een werkplek; je vult alleen de kopie in. Controleer dat het het dashboard is: de titel "Je dashboard · Private Office" en het blok INSTELLINGEN. Werk nooit met een ander bestand en bouw het dashboard nooit zelf na. Kun je het bestand niet openen, dan heeft ze een oudere versie van de plugin: laat haar Private Office bijwerken bij Plugins in Claude en het daarna opnieuw vragen.
 
 - De inrichting is gedaan: de links in Instellingen, Databases van het profiel bestaan (stap 2 van `references/start.md`). Zonder die links: doe eerst stap 2.
 - De weergaven kloppen: loop "Weergaven nakijken en herstellen" in `references/notion-structuur.md` na, ook bij het bijwerken naar een nieuwe versie. Het dashboard leest alleen weergaven, zodat het niet meetelt voor de limiet van Notion.

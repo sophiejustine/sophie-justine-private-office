@@ -1,6 +1,6 @@
 # Plannerprofiel neerzetten
 
-Gebruikt door office-inrichten (tot 0.33 was dit de skill plannerprofiel). Voor een nieuwe gebruiker is dit het eerste wat ze doet (les 3). Jij zet de lege opbouw van het profiel neer op de plek die zij kiest. De lessen 4 en 5 vullen hem, daarna volgt de inrichting van Notion (`references/start.md`). De opbouw komt altijd uit `references/plannerprofiel-sjabloon.md`, nooit uit een bestaande pagina, een ander profiel of je geheugen. De pagina Mijn plannerprofiel hoeft er nog niet te zijn: die maak jij aan.
+Gebruikt door office-inrichten (tot 0.33 was dit de skill plannerprofiel). Voor een nieuwe gebruiker is dit het eerste wat ze doet. Jij zet de lege opbouw van het profiel neer op de plek die zij kiest. Daarna vul je hem samen met haar (`references/profiel-vragen.md`), en dan volgt de inrichting van Notion (`references/start.md`). De opbouw komt altijd uit `references/plannerprofiel-sjabloon.md`, nooit uit een bestaande pagina, een ander profiel of je geheugen. De pagina Mijn plannerprofiel hoeft er nog niet te zijn: die maak jij aan.
 
 ## Lees eerst
 
@@ -14,7 +14,7 @@ Gaat het over het profiel en zegt een ander referentiebestand iets anders, dan g
 
 Kijk eerst rond. Staat er nog geen routeregel (het profiel wordt voor het eerst neergezet), stel je dan één keer voor als haar team (zie `references/principes.md`). Bij bijwerken, verplaatsen of wisselen stel je je niet voor: dan kent ze je al. Kijk daarna rond en zeg in een paar regels wat je ziet:
 
-- In Notion de databases van Private Office (zoek Weekplanner en Taken, zie `references/notion-structuur.md`) en de pagina waar ze onder staan. Niet gevonden: stop en verwijs naar les 2 (de databases in je Notion zetten). Geeft Notion een fout, zeg dat dan; dat is iets anders dan niet gevonden.
+- In Notion de databases van Private Office (zoek Weekplanner en Taken, zie `references/notion-structuur.md`) en de pagina waar ze onder staan. Niet gevonden: volg "De databases ontbreken" hieronder. Geeft Notion een fout, zeg dat dan; dat is iets anders dan niet gevonden.
 - De pagina ⚙️ Mijn plannerprofiel, naast die databases. De prullenbak telt niet. Niet gevonden: dat is normaal bij de eerste keer, je maakt hem in stap 3 aan. Meer dan één: vraag welke bij haar Private Office hoort.
 - Of er bovenaan al regels staan: Route, Leerpunten, Profielversie.
 - Of er een map bereikbaar is: gekoppeld aan de chat, of via een koppeling zoals Google Drive als haar instructies zeggen waar haar hoofdmap staat (zie stap 2 van `references/route-bepalen.md`). En of daar Areas in staat, of al een plannerprofiel.md. Is dat profiel er al en ontbreekt alleen de pagina in Notion, zet dan na akkoord alleen de pagina met de drie regels terug.
@@ -24,6 +24,14 @@ Dan een van drie:
 - Geen pagina of geen routeregel → stap 2.
 - Routeregel, en de profielversie is gelijk aan die van het sjabloon → laat zien waar het profiel staat en vraag of er iets moet veranderen. Wil ze verplaatsen of van route wisselen: stap 2 voor de nieuwe plek; de inhoud verhuist mee en de oude plek maak je pas leeg na akkoord. Is er een leadwerkwijze, dan verhuist die mee volgens "Meeverhuizen" in `references/leadwerkwijze.md`. Niets → klaar.
 - Routeregel, maar een oudere profielversie of geen versie → stap 4.
+
+### De databases ontbreken
+
+Zonder de databases kun je niets neerzetten. Vraag eerst of ze de databases al in haar Notion heeft gezet.
+- **Nog niet:** ze opent de link naar de lege databases die ze bij Private Office kreeg, klikt op Duplicate en kiest haar eigen werkruimte. De namen van de databases en velden laat ze zo staan. Heeft ze de link niet, dan vraagt ze die op waar ze Private Office kreeg.
+- **Wel:** dan mag Claude er waarschijnlijk niet bij. Laat haar kijken of Notion aanstaat bij Connectors, met de goede werkruimte, en of de pagina daarmee gedeeld is. De link van de pagina in de chat plakken helpt ook.
+
+Maak de databases nooit zelf na. Zegt ze dat het gelukt is, kijk dan opnieuw en ga verder.
 
 ## Stap 2: route kiezen
 
@@ -68,12 +76,12 @@ Vergelijk de koppen van het profiel met het sjabloon. Laat zien welke koppen nie
 - Vervallen koppen pas weg na akkoord, nooit met inhoud die nergens anders landt.
 - Heet sectie 1 nog `Mijn Dagkompas`, hernoem de kop dan naar `Zo werk ik` en laat de inhoud staan.
 - Profielversie omhoog naar die van het sjabloon.
-- Daarna meteen invullen: stel voor elke nieuwe kop of regel de vragen die de les ervoor stelt, één blok tegelijk, met een voorstel als je het uit Zo werk ik of de rest van het profiel kunt halen. Schrijf na haar ja. Weet ze het niet of wil ze later, laat het leeg en zeg wat de planner dan doet (bij Zo deel ik mijn dag in: vrije tijd).
+- Daarna meteen invullen: stel voor elke nieuwe kop of regel de vraag die erbij hoort in `references/profiel-vragen.md`, één ronde tegelijk, met een voorstel als je het uit Zo werk ik of de rest van het profiel kunt halen. Schrijf na haar ja. Weet ze het niet of wil ze later, laat het leeg en zeg wat de planner dan doet (bij Zo deel ik mijn dag in: vrije tijd).
 - Ingevulde tekst herschrijf je nooit. Ontbreekt bij route mappen de regel `Leerpunten:`, volg dan `references/route-bepalen.md`.
 
 ## Afronden
 
-Zeg kort waar het profiel nu staat, dat het nog leeg is, en dat de volgende stap Zo werk ik is (les 4). Ga na het neerzetten niet door met de inrichting: die kan pas als Zo werk ik en Mijn week gevuld zijn. Na een update: welke koppen erbij kwamen en wat je erin hebt gezet. Sluit af volgens het rapport in `references/principes.md`.
+Zeg kort waar het profiel nu staat en dat het nog leeg is. Ga dan meteen door met de vragen uit `references/profiel-vragen.md`: volledig, of kort als ze eigenlijk iets anders wilde plannen. Zei ze dat ze het later vult, laat het dan leeg en zeg dat "vul mijn plannerprofiel" het oppakt. Ga na het neerzetten niet door met de inrichting: die kan pas als Zo werk ik en Mijn week gevuld zijn. Na een update: welke koppen erbij kwamen en wat je erin hebt gezet. Sluit af volgens het rapport in `references/principes.md`.
 
 ## Schrijven
 
