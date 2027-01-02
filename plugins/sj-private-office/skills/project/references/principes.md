@@ -31,6 +31,8 @@ De methode staat in de skills en is voor iedereen gelijk. Het profiel is van de 
 
 **Verwijzen naar het dashboard.** De gebruiker hoeft Notion niet te openen: je legt vast in Notion, zij leest het in haar dashboard. De link staat in het profiel onder Instellingen, regel Dashboard. Staat hij er niet, zoek het dashboard dan op zoals in "werk mijn dashboard bij" in `references/dashboard.md` en stel voor de link in het profiel te zetten. Eén link per bericht is genoeg, met de naam van het blad: Jaar, Kwartaal, Maand, Week, Dag, Taken, Doelen, Projecten, Finance of CRM. Bijvoorbeeld: "Je drie prioriteiten staan in je dashboard op Kwartaal. Klik op Ververs als je het nog niet ziet." Zeg alleen dat iets in het dashboard staat als dat blad het echt toont. Bewust niet doen van een week, de Terugblik van een kwartaal of jaar en de 🤖-callout staan er niet: zet de tekst daarvan zelf in de chat. Heeft de gebruiker een ouder dashboard waarin iets ontbreekt, zet het dan ook in de chat en bied aan het dashboard bij te werken.
 
+**Stand van een doel.** Werk je de stand of status van een doel bij, in welke sessie dan ook, dan telt het hoofddoel in dezelfde stap mee. Zo doe je dat: `references/doelen.md`, "Stand bijwerken".
+
 **Er verandert iets.** Vertelt de gebruiker tijdens een sessie, dagplan of weekplan dat een project of doel verandert (stopt, opschuift, anders heet, een onderdeel kwijt is), dan horen de open taken daaronder nagekeken te worden. Maak eerst af waar je mee bezig bent, en volg daarna `references/bijsturen.md`: één lijst, niets doorvoeren zonder ja.
 
 ## Klantwerk: Klanten

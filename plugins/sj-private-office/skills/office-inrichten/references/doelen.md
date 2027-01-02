@@ -53,6 +53,14 @@ Elk doel hoort bij één niveau. Maak het niet moeilijker dan het is.
 
 **Groei-doelen met een eindstand.** Gaat een doel over groei op een totaal dat al loopt (volgers, abonnees), noem het als groei met de eindstand: "+150 nieuwsbriefabonnees in Q1 (naar 900)". Target is de eindstand, Huidig de echte stand.
 
+**Stand bijwerken: één keer, dan telt het hoofddoel mee.** De gebruiker houdt een stand nooit dubbel bij. Verander je de stand of de status van een doel dat een Hoofddoel heeft, werk dan in dezelfde stap ook Huidig van dat hoofddoel bij, zonder dat ze erom vraagt:
+- Lees eerst Huidig van beide doelen opnieuw uit Notion; het dashboard kan het net al gedaan hebben. Tel alleen het verschil dat jij zelf maakt erbij (of eraf bij een correctie). Zet het hoofddoel nooit op de som van de subdoelen: er kan al iets in staan van daarvoor.
+- Gaat een subdoel naar Behaald zonder ingevulde stand, dan telt het voor zijn Target. Stond de stand al ingevuld, dan is die al geteld en verandert het hoofddoel niet.
+- Alleen als beide hetzelfde tellen: "6 kennismakingen in Q1" telt mee bij "24 kennismakingen dit jaar", "1 pilotklant" bij "8 klanten". Een mijlpaal ("salespagina klaar") telt niet mee bij een aantal verkopen. Groei-doelen met een eindstand, percentages en bedragen per maand tellen nooit op.
+- Heeft het hoofddoel zelf een Hoofddoel, tel het verschil daar op dezelfde manier door. Een hoofddoel op Behaald of Gestopt laat je staan.
+- Zeg het in één regel: "{subdoel} staat op 2 van 6, {hoofddoel} op 2 van 24." Haalt het hoofddoel zijn Target, vraag dan of het op Behaald mag.
+Twijfel je of ze hetzelfde tellen, vraag het één keer.
+
 **Vul bij elk nieuw doel:** Naam, Categorie, Area, Big Vision, Jaarplan en de juiste tijdvelden (voor zover die niveaus gevuld zijn), Target, Target unit, Target date, Status Actief (of Nog niet gestart als het later in de periode begint).
 
 **Maand en Kwartaal gelijk houden.** Notion vult het kwartaal niet vanzelf. Zet of verander je de Maand van een doel, zet dan in dezelfde stap ook het Kwartaal (het kwartaal uit Kwartaalplanners van die maandpagina) en het Jaarplan, als die bestaan. Hangt een kwartaaldoel aan meerdere maanden als markering, dan blijft het Kwartaal dat ene kwartaal.

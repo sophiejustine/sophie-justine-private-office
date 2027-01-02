@@ -115,7 +115,9 @@ Jaar, kwartaal en maand doet ze in een chat; het dashboard geeft de zin om mee t
 
 Op Jaar staan de vier kwartalen naast elkaar: waar elk kwartaal om draait (Kwartaalfocus), de vrije weken (Vrije weken) en de winst tot nu naast het Winstdoel. Dat blok verschijnt zodra een van die velden gevuld is; de jaarsessie vult ze. De winst tot nu staat er alleen als er kosten in Kostenregels staan.
 
-Op Kwartaal staan bovenaan de omzet, het resultaat (omzet min kosten, alleen met `db.kosten`) en hoeveel kwartaaldoelen behaald zijn. Daaronder in één strook de drie prioriteiten (uit de callout "Kwartaal prioriteiten." op de kwartaalpagina), Bewust niet doen en Vrije weken. De kwartaaldoelen zijn regels die openklappen. Maand heeft dezelfde strook met Prioriteiten en Bewust niet doen, Jaar met Bewust niet doen dit jaar. Is alles leeg, dan staat de strook er niet. Ververs haalt op wat net is vastgelegd.
+Op Kwartaal staan bovenaan de omzet, het resultaat (omzet min kosten, alleen met `db.kosten`) en hoeveel kwartaaldoelen behaald zijn. Daaronder één regel die openklapt, met de drie prioriteiten (uit de callout "Kwartaal prioriteiten." op de kwartaalpagina), Bewust niet doen en Vrije weken. De kwartaaldoelen zijn regels die openklappen, met eronder bij welk hoofddoel ze horen ("Hoort bij ...") als dat er is. Maand heeft dezelfde strook met Prioriteiten en Bewust niet doen, Jaar met Bewust niet doen dit jaar. Is alles leeg, dan staat de strook er niet. Ververs haalt op wat net is vastgelegd.
+
+Op Doelen staan subdoelen dichtgeklapt onder hun hoofddoel, achter een knopje met het aantal. Werkt de gebruiker in het dashboard de stand van een subdoel bij, dan telt het hoofddoel vanzelf mee als ze hetzelfde tellen. In een gesprek doe jij dat volgens `references/doelen.md`, "Stand bijwerken".
 
 ## Projecten
 

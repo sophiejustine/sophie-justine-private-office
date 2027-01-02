@@ -1667,7 +1667,7 @@ details.fold.soft { background: var(--card); }
     return Promise.all([
       guard("periodes", rows(CONFIG.db.jaar, null, null, 30)).then(function (r) { if (r) state.jaren = r.map(function (x) { return period(x, "jaar"); }); }),
       guard("periodes", rows(CONFIG.db.kwartaal, null, null, 100)).then(function (r) { if (r) state.kwartalen = r.map(function (x) { return period(x, "kwartaal"); }); }),
-      guard("doelen", rows(CONFIG.db.doelen, F.and([F.check("Archiveren", false), F.or([F.status("Status", ["Actief", "Nog niet gestart"]), F.date("Target date", "date_is_on_or_after", (+y - 1) + "-12-01")])]), [{ property: "Target date", direction: "ascending" }], 100)).then(function (r) { if (r) state.doelen = r; }),
+      guard("doelen", rows(CONFIG.db.doelen, F.and([F.check("Archiveren", false), F.or([F.status("Status", ["Actief", "Nog niet gestart"]), F.date("Target date", "date_is_on_or_after", (+y - 1) + "-12-01")])]), [{ property: "Target date", direction: "ascending" }], 100)).then(function (r) { if (r) { state.doelen = r; telVloer(); } }),
       guard("doelen", rows(CONFIG.db.bigVision, null, null, 50)).then(function (r) { if (r) state.visions = r; }),
       (CONFIG.db.gewoontes && !GEW_UIT ? guard("doelen", rows(CONFIG.db.gewoontes, null, null, 100)).then(function (r) { state.gewoontes = r || []; }) : Promise.resolve((state.gewoontes = []))),
       guard("projecten", rows(CONFIG.db.projecten, F.and([F.check("Archiveren", false), F.status("Status", ["Actief", "Doorlopend"])]), null, 100)).then(function (r) { if (r) state.projecten = r; }),
@@ -4835,6 +4835,7 @@ details.fold.soft { background: var(--card); }
       if (chips) h += '<div class="dkchips">' + chips + "</div>";
       h += '<div class="dkp"><span class="dkbar"><i style="width:' + pct + '%"></i></span>' + (tgt > 0 && st !== "Behaald" ? '<span class="dknum"><input type="number" class="dkcur" step="any" inputmode="decimal" data-goalcur="' + id + '" value="' + esc(g.Huidig === undefined || g.Huidig === null || g.Huidig === "" ? "" : String(cur)) + '" placeholder="0" title="Stand bijwerken" aria-label="Stand bijwerken"' + (gbusy ? " disabled" : "") + "> van " + num(tgt) + (unit ? " " + esc(unit) : "") + "</span>" : "") +
         "<span>" + (st === "Behaald" ? (tgt > 1 ? num(cur || tgt) + " van " + num(tgt) + (unit ? " " + esc(unit) : "") + " \u00b7 " : "") + "Behaald" : tot ? (open.length ? "<b>" + open.length + "</b> " + (open.length === 1 ? "taak" : "taken") + " te doen \u00b7 " + klaar + " klaar" : "Alle taken klaar") : "Nog geen taken") + "</span></div>";
+      var tel = st !== "Behaald" && telOuder(g); if (tel) h += '<div class="dkd">Telt vanzelf mee bij <b>' + esc(clean(tel.Naam)) + "</b></div>";
       if (st === "Behaald") h += td ? '<div class="dkd">Streefdatum ' + esc(short(td)) + "</div>" : "";
       else h += '<div class="dkd"><span class="gdate"><label title="Streefdatum aanpassen">' + (td ? "Streefdatum <b>" + esc(short(td)) + "</b>" : "Streefdatum kiezen") + '<input type="date" data-goaldate="' + id + '" value="' + esc(td || "") + '"' + (gbusy ? " disabled" : "") + ' aria-label="Streefdatum aanpassen"></label></span>' + (td ? projCountdown({ "date:Project Datum:end": td, Status: st }).replace("einddatum", "streefdatum") : "") + "</div>";
       var links = ""; if (rij) { links = h; h = ""; }
@@ -4851,9 +4852,9 @@ details.fold.soft { background: var(--card); }
       }
       if (rij) {
         var rk = "dg" + id, per = (lvl === "kwartaal" && tagOf ? tagOf : goalLvlTag)(g).replace(/<[^>]+>/g, ""), sub = [esc(cat.replace(/^\S+\s*/, "")), per].filter(Boolean).join(" \u00b7 "), getal = tgt > 0 || st === "Behaald";
-        return '<li class="jrz ' + sk + '" data-gst="' + esc(st) + '"><details data-mfold="' + rk + '"' + ((state.mfold || {})[rk] ? " open" : "") + '><summary><span class="jrn"><b>' + esc(clean(g.Naam)) + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + '</span><span class="jrst">' + esc(st) + '</span><span class="jrd' + (late ? " late" : "") + '">' + (td ? (late ? "was " : "") + esc(short(td)) : "geen datum") + '</span><span class="jrv">' +
+        return '<li class="jrz ' + sk + '" data-gst="' + esc(st) + '"><details data-mfold="' + rk + '"' + ((state.mfold || {})[rk] ? " open" : "") + '><summary><span class="jrn"><b>' + esc(clean(g.Naam)) + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + (lvl === "kwartaal" ? hoortBij(g) : "") + '</span><span class="jrst">' + esc(st) + '</span><span class="jrd' + (late ? " late" : "") + '">' + (td ? (late ? "was " : "") + esc(short(td)) : "geen datum") + '</span><span class="jrv">' +
           (getal || tot ? '<i class="jrb"><i style="width:' + pct + '%"></i></i><span>' + (tgt > 1 && st !== "Behaald" ? "<b>" + num(cur) + "</b> van " + num(tgt) + (unit ? " " + esc(unit) : "") : getal ? pct + "%" : "<b>" + klaar + "</b> van " + tot + (tot === 1 ? " taak klaar" : " taken klaar")) + "</span>" : "<span>geen getal</span>") + '</span><i class="jrc" aria-hidden="true">\u25be</i></summary>' +
-          '<div class="dk jrin" style="--pg:' + dkGroen(pct) + '"><div>' + links + '<p class="jrpas"><a href="' + pageLink(g.url) + '">Naam of details aanpassen</a></p></div>' + (h ? "<div>" + h + "</div>" : "") + "</div></details></li>";
+          '<div class="dk jrin" style="--pg:' + dkGroen(pct) + '"><div>' + links + '<p class="jrpas"><a href="' + pageLink(g.url) + '">Naam of details aanpassen</a></p></div>' + (h ? "<div>" + h + "</div>" : "") + "</div></details>" + ((state.subVan || {})[id] && lvl === "doelenbv" ? subVak(g, state.subVan[id]) : "") + "</li>";
       }
       return '<li class="dk k-' + (CAT_ICON[ck] ? ck : "other") + " s-" + sk + '" data-gst="' + esc(st) + '" style="--pg:' + dkGroen(pct) + '">' + h + "</li>";
     }).join("") + "</ul>";
@@ -5034,7 +5035,21 @@ details.fold.soft { background: var(--card); }
     if (lv !== "jaar") v.push(vak("p", "Prioriteiten", pr === undefined ? leeg("Laden\u2026") : pr === "fout" ? leeg("Lezen lukte niet. Klik op Ververs.") : pr.length ? li(pr, "ol") : leeg("Nog niet gekozen.")));
     v.push(vak("n", lv === "jaar" ? "Hier zeg je dit jaar nee tegen" : "Hier zeg je nee tegen", niet.length ? li(niet, "ul") : leeg("Nog niets vastgelegd.")));
     if (lv === "kwartaal") v.push(vak("v", "Vrije weken", vrij.length ? vrij.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") : leeg("Nog niets vastgelegd.")));
+    if (lv === "kwartaal") {
+      var kop = []; if (Array.isArray(pr) && pr.length) kop.push(pr.length + (pr.length === 1 ? " prioriteit" : " prioriteiten")); if (niet.length) kop.push(niet.length + " keer nee"); if (vrij.length) kop.push("vrije weken");
+      return '<details class="kwf" data-mfold="kwafs"' + ((state.mfold || {}).kwafs ? " open" : "") + "><summary><b>Prioriteiten, nee-lijst en vrije weken</b><span>" + kop.join(" \u00b7 ") + '</span><i class="jrc" aria-hidden="true">\u25be</i></summary><div class="afs" data-n="' + v.length + '">' + v.join("") + "</div></details>";
+    }
     return '<section class="afs" data-n="' + v.length + '">' + v.join("") + "</section>";
+  }
+  // Zelfde rekensom als op de doelregel: getal als het doel er een heeft, anders afgeronde taken.
+  function doelPct(g) {
+    if (g.Status === "Behaald") return 100;
+    var tgt = +g.Target || 0, id = idOf(g.url); if (tgt > 0) return Math.max(0, Math.min(100, Math.round((+g.Huidig || 0) / tgt * 100)));
+    var gp = (state.doelProj || []).filter(function (p) { return rel(p.Doel).indexOf(id) !== -1 && p.Status !== "Gearchiveerd" && p.Status !== "Gepauzeerd"; }), pid = {}, al = {}, open = 0;
+    gp.forEach(function (p) { pid[idOf(p.url)] = 1; taakIds(p.Taken).forEach(function (x) { al[x] = 1; }); }); taakIds(g.Taken).forEach(function (x) { al[x] = 1; });
+    var dir = {}, zag = {}; rel(g.Taken).forEach(function (x) { dir[x] = 1; });
+    state.taken.concat(state.inbox).forEach(function (x) { var k = idOf(x.url); if (zag[k] || state.done[k]) return; if (dir[k] || rel(x.Doel).indexOf(id) !== -1 || rel(x.Project).some(function (p) { return pid[p]; })) { zag[k] = 1; al[k] = 1; open++; } });
+    var tot = Object.keys(al).length; return tot ? Math.round(Math.max(0, tot - open) / tot * 100) : 0;
   }
   // Tegels op Kwartaal: wat er binnen is, wat je overhoudt en hoe je doelen ervoor staan.
   function kwartaalTiles(q, goals) {
@@ -5045,7 +5060,7 @@ details.fold.soft { background: var(--card); }
     }
     if (!state.errors.doelen) {
       var n = function (s) { return goals.filter(function (g) { return (g.Status || "Nog niet gestart") === s; }).length; }, b = n("Behaald"), a = n("Actief"), w = n("Nog niet gestart");
-      t += '<button type="button" class="d2stat mtile c-gbeh" data-tjump="1" data-act="bgf" data-k="kwartaal" data-v=""><div class="k"><span class="ic">' + dI("star") + '</span>Kwartaaldoelen</div><div class="v">' + (goals.length ? "<i></i>" + b + "<small>van " + goals.length + " behaald</small>" : "0<small>doelen</small>") + '</div><div class="ovk" style="margin-top:6px">' + (goals.length ? a + " actief" + (w ? " \u00b7 " + w + " nog niet gestart" : "") : "nog niet gekozen") + "</div></button>";
+      t += '<button type="button" class="d2stat mtile c-gbeh" data-tjump="1" data-act="bgf" data-k="kwartaal" data-v=""><div class="k"><span class="ic">' + dI("star") + '</span>Kwartaaldoelen</div><div class="v">' + (goals.length ? "<i></i>" + b + "<small>van " + goals.length + " behaald</small>" : "0<small>doelen</small>") + '</div><div class="ovk" style="margin-top:6px">' + (goals.length ? '<span class="kwst">' + goals.slice().sort(function (x, y) { var o = { "Actief": 0, "Behaald": 2 }, k = function (g) { var s = g.Status || "Nog niet gestart"; return s in o ? o[s] : 1; }; return k(x) - k(y) || String(x["date:Target date:start"] || "9").localeCompare(String(y["date:Target date:start"] || "9")); }).map(function (g) { var p = doelPct(g); return '<i title="' + esc(clean(g.Naam)) + ": " + p + '%"><b style="width:' + p + '%"></b></i>'; }).join("") + "</span>" : "nog niet gekozen") + "</div></button>";
     }
     return t ? '<div class="d2stats mtiles" data-sv="a" style="--tc:' + (t.split("<button").length - 1) + '">' + t + "</div>" : "";
   }
@@ -5090,7 +5105,9 @@ details.fold.soft { background: var(--card); }
     // Waar ging je werk heen, over het hele kwartaal: de afgeronde taken van de maanden samen.
     var dm = state.doneM || {}, past = months.filter(function (m) { return m.start <= t; }), ready = past.every(function (m) { return dm[m.id] !== undefined; });
     if (ready) dm[q.id] = past.reduce(function (acc, m) { return acc.concat(dm[m.id] || []); }, []);
-    h += '<div class="mrow2">' + '<div class="mws">' + workSplit(q, q, qGoals) + "</div></div>";
+    // Terugkijken: dicht, behalve in de laatste twee weken en na afloop.
+    var tkO = (state.mfold || {}).kwtk; if (tkO === undefined) tkO = t > addDays(q.end, -14);
+    h += '<details class="kwf kwtk" data-mfold="kwtk"' + (tkO ? " open" : "") + '><summary><b>Terugkijken</b><span>waar je werk heen ging</span><i class="jrc" aria-hidden="true">\u25be</i></summary><div class="mrow2"><div class="mws">' + workSplit(q, q, qGoals) + "</div></div></details>";
     return h;
   }
 
@@ -5261,6 +5278,16 @@ details.fold.soft { background: var(--card); }
 
 
   // ---------- Doelen ----------
+  // Het grotere doel waar een kwartaal- of maanddoel onder hangt, zolang dat nog open is.
+  function doelOuder(g) {
+    var p = rel(g.Hoofddoel), i = idOf(g.url);
+    return p.length ? state.doelen.filter(function (x) { var k = idOf(x.url); return k !== i && p.indexOf(k) !== -1 && x.Status !== "Behaald" && x.Status !== "Gestopt" && rel(x.Hoofddoel).indexOf(i) === -1; })[0] : undefined;
+  }
+  // Subdoelen onder hun doel: altijd dicht, met het aantal erbij.
+  function subVak(g, l) {
+    var k = "sub" + idOf(g.url), o = (state.mfold || {})[k];
+    return '<details class="jrsubs" data-mfold="' + k + '"' + (o ? " open" : "") + '><summary><i class="jrc" aria-hidden="true">\u25be</i><b>' + l.length + (l.length === 1 ? " subdoel" : " subdoelen") + "</b></summary>" + mGoalCards(l, null, null, "doelenbv", goalLvlTag) + "</details>";
+  }
   function viewDoelen() {
     state.navHtml = ""; state.mTiles = "";
     if (state.errors.doelen) return errBox("doelen");
@@ -5269,15 +5296,19 @@ details.fold.soft { background: var(--card); }
     var all = state.doelen.filter(function (g) { return g.Status !== "Gestopt"; });
     if (!state.doelen.length) return '<section class="esec">' + emptyCard({ db: "doelen", title: "Nog geen doelen", what: "Hier komen al je doelen bij elkaar: per Big Vision, met hun status, voortgang en de taken die eraan bijdragen.", how: "Dit vult zich vanzelf zodra je doelen kiest samen met je AI-agent. Zeg tegen je AI-agent:", cmd: "jaarsessie " + y }) + "</section>";
     var isBeh = function (g) { return g.Status === "Behaald" && (g["date:Target date:start"] || "").slice(0, 4) === y; };
-    var cnt = { actief: all.filter(function (g) { return g.Status === "Actief"; }).length, nns: all.filter(function (g) { return (g.Status || "Nog niet gestart") === "Nog niet gestart"; }).length, behaald: all.filter(isBeh).length };
+    // Een kwartaal- of maanddoel dat uit een groter doel komt, hoort daaronder en telt niet als los doel.
+    var ouder = doelOuder;
+    var cnt = { actief: all.filter(function (g) { return g.Status === "Actief" && !ouder(g); }).length, nns: all.filter(function (g) { return (g.Status || "Nog niet gestart") === "Nog niet gestart" && !ouder(g); }).length, behaald: all.filter(isBeh).length };
     // Filter: open (actief + nog niet gestart, standaard), of via de tegels alleen actief, nog niet gestart of behaald dit jaar.
     var f = state.dgf || (state.dgf = (function () { try { return (function (v) { return v === "actief" || v === "nns" || v === "behaald" ? v : "open"; })(localStorage.getItem("dgf")); } catch (e) { return "open"; } })());
     var fOk = function (g) { if (f === "actief") return g.Status === "Actief"; if (f === "nns") return (g.Status || "Nog niet gestart") === "Nog niet gestart"; if (f === "behaald") return isBeh(g); return g.Status !== "Behaald"; };
     var tile = function (v, ic, lab, col) { var on = f === v; return '<button type="button" class="d2stat mtile c-' + col + '" style="background:var(--st)!important;color:var(--d2ink)!important" data-act="dgf" data-v="' + (on ? "open" : v) + '" aria-pressed="' + on + '"><div class="k"><span class="ic">' + dI(ic) + "</span>" + esc(lab) + '</div><div class="v">' + cnt[v] + "<small>" + (cnt[v] === 1 ? "doel" : "doelen") + "</small></div></button>"; };
     state.mTiles = '<div class="d2stats mtiles" data-sv="a">' + tile("actief", "star", "Actief", "gact") + tile("nns", "pause", "Nog niet gestart", "gnng") + tile("behaald", "list", "Behaald in " + y, "gbeh") + "</div>";
-    var flat = f !== "open";
+    var flat = f === "behaald" || f === "behjaar", sv = state.subVan = {};
+    if (!flat) all.forEach(function (g) { var p = fOk(g) && ouder(g); if (p) (sv[idOf(p.url)] = sv[idOf(p.url)] || []).push(g); });
+    var metSub = function (g) { return (sv[idOf(g.url)] || []).some(function (x) { return fOk(x) || metSub(x); }); };
     var bvIds = function (g) { var v = rel(g["Big Vision"]); if (!v.length) rel(g.Hoofddoel).forEach(function (pid) { var pg = state.doelen.filter(function (x) { return idOf(x.url) === pid; })[0]; if (pg) v = v.concat(rel(pg["Big Vision"])); }); return v; };
-    var top = all.filter(function (g) { return (flat || rel(g.Hoofddoel).length === 0) && fOk(g); });
+    var top = all.filter(function (g) { return flat ? fOk(g) : !ouder(g) && (fOk(g) || metSub(g)); });
     var chips = '<div class="hscope gfchips" role="group" aria-label="Toon doelen">' + [["open", "Open"], ["actief", "Actief"], ["nns", "Nog niet gestart"], ["behaald", "Behaald"]].map(function (o) { return '<button type="button" data-act="dgf" data-v="' + o[0] + '" aria-pressed="' + (f === o[0]) + '">' + o[1] + "</button>"; }).join("") + "</div>";
     var vis = state.visions.filter(function (v) { return top.some(function (g) { return bvIds(g).indexOf(idOf(v.url)) !== -1; }) || (f === "open" && v.Status === "Actief"); });
     var loose = top.filter(function (g) { return bvIds(g).length === 0; });
@@ -5291,6 +5322,7 @@ details.fold.soft { background: var(--card); }
     }).join("");
     if (loose.length) h += '<div class="jr jrdl">' + (function () { var la = all.filter(function (g) { return bvIds(g).length === 0 && rel(g.Hoofddoel).length === 0; }); return jrKop("Overige doelen", "", la.filter(function (g) { return g.Status === "Behaald"; }).length, la.length, la.filter(function (g) { return g.Status === "Actief"; }).length, "", ""); })() + mGoalCards(loose, null, null, "doelenbv", goalLvlTag) + "</div>";
     if (!top.length) h += '<p class="empty">Geen doelen met deze status.</p>';
+    state.subVan = null;
     return h + "</section>" + trophyCase(y) + celebrateHtml();
   }
 
@@ -6629,15 +6661,50 @@ details.fold.soft { background: var(--card); }
     }, function (e) { delete state.busy[k]; g["date:Target date:start"] = prev; render(); toast(why(e).msg); });
   }
 
+  // Telt een subdoel mee bij het grotere doel? Alleen als ze hetzelfde tellen: 6 van de 24 kennismakingen wel,
+  // "lanceringsklaar" onder "20 verkopen" niet. Groeidoelen met een eindstand en bedragen per maand tellen nooit op.
+  var TEL_RANG = /^\s*(1|\u00e9\u00e9n|eerste|tweede|derde|vierde|vijfde|zesde|zevende|achtste|negende|tiende)(?=\s)/i;
+  function telOuder(g) {
+    var p = doelOuder(g); if (!p || !(+g.Target > 0) || !(+p.Target > 1) || +g.Target > +p.Target) return null;
+    var a = clean(g.Naam), b = clean(p.Naam), ua = String(g["Target unit"] || ""), ub = String(p["Target unit"] || "");
+    if (/^\s*\+/.test(a) || /^\s*\+/.test(b) || /volger|follower|abonnee|leden|lid\b|procent|%/i.test(ua + " " + ub) || ua && ub && ua !== ub) return null;
+    if (/euro|\u20ac/i.test(ub) && /per (maand|week)|\/ ?(maand|mnd)/i.test(b)) return null;
+    if (+g.Target === 1 && !TEL_RANG.test(a)) return null;
+    if (ua && ua === ub && ua !== "product") return p;
+    var w = function (t) { return t.toLowerCase().split(/[^a-z\u00e0-\u00ff]+/).filter(function (x) { return x.length > 4 && !/^(maart|april|januari|februari|augustus|september|oktober|november|december|maand|kwartaal|minimaal|getekend|eerste|tweede|derde|nieuwe)$/.test(x); }); }, wb = w(b);
+    return w(a).some(function (x) { return wb.some(function (y) { return x.indexOf(y.slice(0, 6)) !== -1 || y.indexOf(x.slice(0, 6)) !== -1; }); }) ? p : null;
+  }
+  function telStand(g, st) { var c = +g.Huidig || 0; return (st || g.Status) === "Behaald" ? c || +g.Target || 0 : c; }
+  // Schuift het verschil door naar het grotere doel (en daarboven). Geeft de zin voor de melding terug.
+  function telDoor(g, diff) {
+    var p = diff ? telOuder(g) : null; if (!p) return Promise.resolve("");
+    var k = "g" + idOf(p.url), prev = p.Huidig, val = Math.max(0, Math.round(((+prev || 0) + diff) * 100) / 100), naam = clean(p.Naam);
+    state.busy[k] = true; p.Huidig = val; render();
+    return updatePage(p.url, { Huidig: val }).then(function () {
+      delete state.busy[k]; render();
+      return telDoor(p, val - (+prev || 0)).then(function (z) { return " " + naam + " staat nu op " + num(val) + " van " + num(+p.Target) + "." + z; });
+    }, function () { delete state.busy[k]; p.Huidig = prev; render(); return " Let op: " + naam + " is niet bijgewerkt, pas die stand zelf aan."; });
+  }
+  // Is een subdoel buiten het dashboard om bijgewerkt (in Notion of door Claude), dan kan het grotere doel achterlopen.
+  // Dan tellen we hier minstens wat de subdoelen samen hebben. Alleen in beeld; de volgende wijziging schrijft het weg.
+  function telVloer() {
+    for (var n = 0; n < 3; n++) { var som = {}; state.doelen.forEach(function (g) { var p = telOuder(g); if (p) { var k = idOf(p.url); som[k] = (som[k] || 0) + telStand(g); } }); state.doelen.forEach(function (p) { var s = som[idOf(p.url)]; if (s > (+p.Huidig || 0)) p.Huidig = Math.round(s * 100) / 100; }); }
+  }
+  // Op Kwartaal: het grotere doel waar dit kwartaaldoel uit komt, met de stand.
+  function hoortBij(g) {
+    var ids = rel(g.Hoofddoel), i = idOf(g.url), p = ids.length && state.doelen.filter(function (x) { var k = idOf(x.url); return k !== i && ids.indexOf(k) !== -1 && x.Status !== "Gestopt"; })[0];
+    return p ? '<small class="jrhb">Hoort bij <b>' + esc(clean(p.Naam)) + "</b>" + (p.Status === "Behaald" ? ", behaald" : +p.Target > 1 ? ", " + num(+p.Huidig || 0) + " van " + num(+p.Target) : "") + "</small>" : "";
+  }
   function setGoalStatus(id, val, isUndo) {
     var g = state.doelen.filter(function (x) { return idOf(x.url) === id; })[0]; if (!g) return;
     var prev = g.Status || null, k = "g" + id;
     if (prev === val || !val) return;
+    var diff = telStand(g, val) - telStand(g);
     state.busy[k] = true; g.Status = val; render();
-    updatePage(g.url, { Status: val }).then(function () {
+    updatePage(g.url, { Status: val }).then(function () { return telDoor(g, diff); }).then(function (mee) {
       delete state.busy[k]; render();
-      if (val === "Behaald" && !isUndo) celebrate(g); else
-      toast("Status op " + val + " gezet.", isUndo || !prev ? null : function () { setGoalStatus(id, prev, true); });
+      if (val === "Behaald" && !isUndo) { celebrate(g); if (mee) toast("Behaald!" + mee, function () { setGoalStatus(id, prev || "Actief", true); }); } else
+      toast("Status op " + val + " gezet." + mee, isUndo || !prev ? null : function () { setGoalStatus(id, prev, true); });
     }, function (e) { delete state.busy[k]; g.Status = prev; render(); toast(why(e).msg); });
   }
 
@@ -6705,11 +6772,11 @@ details.fold.soft { background: var(--card); }
     if (val !== null && !isFinite(val)) return;
     var prev = g.Huidig === undefined || g.Huidig === null || g.Huidig === "" ? null : +g.Huidig, k = "g" + id;
     if (prev === val) return;
-    state.busy[k] = true; g.Huidig = val; render();
-    updatePage(g.url, { Huidig: val }).then(function () {
+    var voor = telStand(g); state.busy[k] = true; g.Huidig = val; render();
+    updatePage(g.url, { Huidig: val }).then(function () { return telDoor(g, telStand(g) - voor); }).then(function (mee) {
       delete state.busy[k]; render();
       var tgt = +g.Target || 0, hit = val !== null && tgt > 0 && val >= tgt && g.Status !== "Behaald";
-      toast(hit ? "Stand op " + num(val) + ". Doel gehaald? Zet de status op Behaald." : "Stand op " + num(val || 0) + " gezet.", isUndo ? null : function () { setGoalCur(id, prev === null ? "" : prev, true); });
+      toast((hit ? "Stand op " + num(val) + ". Doel gehaald? Zet de status op Behaald." : "Stand op " + num(val || 0) + " gezet.") + mee, isUndo ? null : function () { setGoalCur(id, prev === null ? "" : prev, true); });
     }, function (e) { delete state.busy[k]; g.Huidig = prev; render(); toast(why(e).msg); });
   }
   function newGoalForm(vid) {
@@ -7513,7 +7580,7 @@ details.fold.soft { background: var(--card); }
       C.open.forEach(function (g) {
         var id = idOf(g.url), k = S.doel[id] || "laat", n = clean(g.Naam), rd = String(S.reden[id] || "").trim(); if (k === "laat") return;
         voeg("dk" + id, { door: "Doelen meenemen", behaald: "Doelen op behaald", stop: "Doelen stoppen" }[k], n, function () {
-          var q = k === "door" ? sesDoelPeriode(p) : { Status: k === "behaald" ? "Behaald" : "Gestopt" }; if (rd) q.Reflectie = (clean(g.Reflectie) ? sesTekstVeld(clean(g.Reflectie)) + "<br>" : "") + sesTekstVeld(rd); return upd(g.url, q, "doelen");
+          var q = k === "door" ? sesDoelPeriode(p) : { Status: k === "behaald" ? "Behaald" : "Gestopt" }; if (rd) q.Reflectie = (clean(g.Reflectie) ? sesTekstVeld(clean(g.Reflectie)) + "<br>" : "") + sesTekstVeld(rd); return upd(g.url, q, "doelen").then(function (u) { return q.Status === "Behaald" ? telDoor(g, telStand(g, "Behaald") - telStand(g)).then(function () { return u; }) : u; });
         });
       });
       P.doelen.forEach(function (g) {
@@ -8378,7 +8445,7 @@ details.fold.soft { background: var(--card); }
     var t = todayISO(), notDone = function (x) { return !state.done[idOf(x.url)]; };
     if (k === "dag") return planned().filter(function (x) { return x["date:Do-datum:start"] === t && notDone(x); }).length;
     if (k === "week") { var mo = monday(t), su = addDays(mo, 6); return planned().filter(function (x) { var d = x["date:Do-datum:start"]; return d >= mo && d <= su && notDone(x); }).length; }
-    if (k === "doelen") return state.doelen.filter(function (g) { return g.Status === "Actief"; }).length;
+    if (k === "doelen") return state.doelen.filter(function (g) { return g.Status === "Actief" && !doelOuder(g); }).length;
     if (k === "projecten") return state.doelProj ? projAll().filter(function (p) { return p.Status === "Actief"; }).length : "";
     if (k === "ideeen") return Array.isArray(state.ideeen) ? ideeAantal() : "";
     if (k === "taken") return takOpen().length;
@@ -11535,6 +11602,17 @@ html[data-theme="dark"] .sesknop{background:#8B4F8C;color:#fff}
 
 html:root #main .fxtab2 .qnow{display:inline-block!important;width:auto!important;height:auto!important;min-width:0;padding:2px 8px!important;border-radius:99px!important;font-size:11px;line-height:1.3;white-space:nowrap}
 /* ---------- Je vier kwartalen op Jaar ---------- */
+html[data-stijl]:root body #main .jrsubs{margin:-2px 0 14px 22px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html[data-stijl]:root body #main details.jrsubs>summary{display:flex!important;width:fit-content!important;min-height:0!important;align-items:center;gap:8px!important;padding:5px 14px 5px 11px!important;border:0!important;border-radius:999px!important;background:color-mix(in srgb,var(--acc) 12%,transparent)!important;color:var(--ki);list-style:none;cursor:pointer;font-size:13px}html[data-stijl]:root body #main details.jrsubs>summary:hover{background:color-mix(in srgb,var(--acc) 20%,transparent)!important}html[data-stijl]:root body #main details.jrsubs>summary::-webkit-details-marker{display:none}html[data-stijl]:root body #main details.jrsubs>summary b{font-size:13px;font-weight:600}html[data-stijl]:root body #main details.jrsubs>summary .jrc{position:static!important;margin:0!important;font-size:11px;transform:rotate(-90deg)!important}html[data-stijl]:root body #main details.jrsubs[open]>summary .jrc{transform:none!important}
+html[data-theme=dark][data-stijl]:root body #main details.jrsubs>summary{background:color-mix(in srgb,#c9a3cc 20%,transparent)!important}
+#main .jrsubs>.jrx{margin-top:8px;padding:2px 0 2px 18px;border-left:3px solid var(--acc);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--acc) 6%,transparent)}#main .jrsubs .jrz>details>summary{padding:10px 14px 10px 0!important}#main .jrsubs .jrz .jrn b{font-size:14.5px;font-weight:600}#main .jrsubs .jrz .jrn b:before{content:"Subdoel";display:block;margin-bottom:2px;font-size:11.5px;font-weight:600;color:var(--acc)}#main .jrsubs .jrz .jrn small.jrhg{display:none}html[data-theme=dark] #main .jrsubs .jrz .jrn b:before{color:#c9a3cc}
+@media(max-width:760px){html[data-stijl]:root body #main .jrsubs{margin-left:8px!important}#main .jrsubs>.jrx{padding-left:12px}}
+#main .jrz .jrn small.jrhb{display:block;margin-top:3px}#main .jrz .jrn small.jrhb b{font-weight:600;font-size:inherit;color:var(--acc)}html[data-theme=dark] #main .jrz .jrn small.jrhb b{color:#c9a3cc}
+.kwst{display:flex;gap:5px;margin:15px 0 7px}.kwst>i{flex:1 1 0;height:8px;border-radius:5px;overflow:hidden;background:#e6e1dc}html[data-theme=dark] .kwst>i{background:rgba(250,248,246,.14)}.kwst b{display:block;height:100%;border-radius:5px;background:#5b9169}
+html[data-stijl]:root body #main .kwf{margin:14px 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html[data-stijl]:root body #main .kwf>summary{display:flex;align-items:center;gap:14px;padding:14px 24px;border-radius:14px;background:var(--d2card,var(--st));box-shadow:var(--tegel,var(--pc-schaduw));color:var(--d2ink);list-style:none;cursor:pointer}
+#main .kwf>summary::-webkit-details-marker{display:none}#main .kwf>summary b{flex:none;font-weight:600;font-size:15px}#main .kwf>summary span{flex:1;min-width:0;color:var(--d2mut);font-size:13.5px}#main .kwf[open]>summary .jrc{transform:rotate(180deg)}
+@media(max-width:700px){html[data-stijl]:root body #main .kwf>summary{flex-wrap:wrap;gap:4px 12px;padding:14px 18px}#main .kwf>summary b{flex:1}#main .kwf>summary .jrc{order:2}#main .kwf>summary span{order:3;flex-basis:100%}}
 html[data-stijl]:root body #main .afs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin:14px 0 20px!important;padding:18px 24px!important;border:0!important;border-radius:14px!important;background:var(--d2card,var(--st))!important;box-shadow:var(--tegel,var(--pc-schaduw))!important;color:var(--d2ink);font:400 14.5px/1.5 var(--fx-b),sans-serif}
 html[data-stijl]:root body #main .afs[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-stijl]:root body #main .afs[data-n="1"]{grid-template-columns:minmax(0,1fr)}
 html[data-stijl]:root body #main .afs h3{margin:0 0 6px!important;padding:0!important;border:0!important;font:600 14.5px/1.4 var(--fx-b),sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--d2ink)!important}
