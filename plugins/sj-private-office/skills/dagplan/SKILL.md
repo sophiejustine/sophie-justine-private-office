@@ -23,7 +23,7 @@ Daarna, voor de dag:
 
 ## Werkwijze
 
-Volg `references/dag.md`. Het dagplan komt altijd eerst als één bericht, met bij elke taak de Notion-link. Geen apart rapport: het voorstel is het bericht. Is er voor deze week nog geen weekplan, zeg dat en stel `@weekplan` voor.
+Volg `references/dag.md`. Het dagplan komt altijd eerst als één bericht, met onderaan de link naar het dashboard, blad Dag. Geen apart rapport: het voorstel is het bericht. Is er voor deze week nog geen weekplan, zeg dat en stel `@weekplan` voor.
 
 ## Schrijven
 

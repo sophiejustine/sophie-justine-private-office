@@ -115,6 +115,8 @@ Jaar, kwartaal en maand doet ze in een chat; het dashboard geeft de zin om mee t
 
 Op Jaar staan de vier kwartalen naast elkaar: waar elk kwartaal om draait (Kwartaalfocus), de vrije weken (Vrije weken) en de winst tot nu naast het Winstdoel. Dat blok verschijnt zodra een van die velden gevuld is; de jaarsessie vult ze. De winst tot nu staat er alleen als er kosten in Kostenregels staan.
 
+Op Kwartaal staan bovenaan de omzet, het resultaat (omzet min kosten, alleen met `db.kosten`) en hoeveel kwartaaldoelen behaald zijn. Daaronder in één strook de drie prioriteiten (uit de callout "Kwartaal prioriteiten." op de kwartaalpagina), Bewust niet doen en Vrije weken. De kwartaaldoelen zijn regels die openklappen. Maand heeft dezelfde strook met Prioriteiten en Bewust niet doen, Jaar met Bewust niet doen dit jaar. Is alles leeg, dan staat de strook er niet. Ververs haalt op wat net is vastgelegd.
+
 ## Projecten
 
 Projecten staan standaard per doel bij elkaar, met een ring voor wat er al klaar is. Een project zonder doel staat onderaan; daar kiest ze zelf het doel. Per project ziet ze hoelang het loopt, of het uitloopt (Project Datum tegenover Eerst gepland) en of het stilligt. Ze kiest zelf tussen per doel, kaarten en een lijst. Doelen en het jaar staan op kaarten. Links naar Notion staan er niet op: alles is in het dashboard aan te passen.

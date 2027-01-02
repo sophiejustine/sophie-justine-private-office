@@ -28,7 +28,7 @@ Direct, zonder vragen vooraf. Een naam is genoeg.
 
 1. Zoek eerst of deze persoon er al staat (zie "Wie is wie"). Zo ja: werk die regel bij in plaats van een nieuwe te maken.
 2. Maak de lead aan volgens "Een nieuwe lead". Vul in wat de gebruiker zei, laat de rest leeg. `Laatste contactdatum` is de dag van het gesprek, standaard vandaag.
-3. Bevestig in één of twee regels, met de link, en noem hooguit één ding dat nog ontbreekt.
+3. Bevestig in één of twee regels, zeg dat de lead in het dashboard op CRM staat (zonder dashboard: de Notion-link), en noem hooguit één ding dat nog ontbreekt.
 
 ## De run
 

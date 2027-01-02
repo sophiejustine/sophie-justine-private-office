@@ -41,7 +41,7 @@ Lees eerst de voorbereiding, of verzamel dezelfde informatie zonder te schrijven
 
 **Blok 6: Toetsen.** Welke aanname is het zwakst, wat als maand één tegenvalt, past dit in de werkuren? Tel de geplande klanturen per week tegen de grens uit het profiel.
 
-**Blok 7: Afronden.** 🤖-callout naar "**Kwartaalsessie gedaan op {datum}.**" met de drie prioriteiten in één regel, plus de toggles. Status op Gepland (of Actief). Sluit af met: "Daarna de maandsessie {eerste maand}."
+**Blok 7: Afronden.** 🤖-callout naar "**Kwartaalsessie gedaan op {datum}.**" met de drie prioriteiten in één regel, plus de toggles. Status op Gepland (of Actief). Zeg dat prioriteiten, nee-lijst, vrije weken en doelen in het dashboard op Kwartaal staan. Sluit af met: "Daarna de maandsessie {eerste maand}."
 
 ## Instap op kwartaal
 

@@ -26,7 +26,7 @@ Eén bericht, in deze volgorde:
 5. **Bij je team.** Alleen als er iets is: één regel met wat anderen vandaag doen of wat bij hen te laat is, met de naam erbij ("Bij je team: Noor, nieuwsbrief klaarzetten"). Nooit als hoofdtaak, niet in de uren, en zonder voorstel voor een andere dag.
 6. **De rest.** Eén regel: "{n} oudere taken in de Inbox, die komen bij het weekplan aan bod."
 
-Bij elke taak de klikbare Notion-link.
+Noem taken bij hun naam. Zet onder het bericht één keer de link naar het dashboard, blad Dag. Geef een Notion-link alleen als er geen dashboard is of als de gebruiker erom vraagt.
 
 Sluit af met één regel: "Weinig energie vandaag? Zeg het, dan schuif ik het zware werk door en maak ik je hoofdtaak kleiner." Vraag het niet vooraf; het dagplan komt altijd eerst.
 

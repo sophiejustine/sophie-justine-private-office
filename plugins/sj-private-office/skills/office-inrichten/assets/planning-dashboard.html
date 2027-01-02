@@ -2066,7 +2066,7 @@ details.fold.soft { background: var(--card); }
       else html = viewJaar();
     } catch (e) { html = '<div class="state">Er ging iets mis bij het tekenen: ' + esc(e.message) + "</div>"; }
     // Doelen op maand- en kwartaalbord staan bij het openen standaard op Actief; je keuze geldt tot je het dashboard opnieuw opent.
-    if (!state.bgf) state.bgf = { maand: "Actief", kwartaal: "Actief" };
+    if (!state.bgf) state.bgf = { maand: "Actief", kwartaal: "" };
     if (state.level !== "dag" && state.level !== "week" && mcp && configured()) html = genHead() + html;
     html = wgMelding() + mbMelding() + html;
     var vgFocus = document.activeElement && document.activeElement.id === "vang";
@@ -4757,7 +4757,7 @@ details.fold.soft { background: var(--card); }
     var qIds = {}; qWork.forEach(function (g) { qIds[idOf(g.url)] = 1; });
     // Tegels bovenaan staan in de kop (genHead), boven de maandfocus.
     if (!state.errors.doelen) state.mTiles = mGoalTiles(goals);
-    h += monthClose(m, mGoals);
+    h += afspraken(m, "maand") + monthClose(m, mGoals);
     h += '<section class="gsec mgsec"><div class="hhead"><h2>Doelen deze maand <small>' + goals.length + "</small></h2>" + (state.errors.doelen ? "" : gfChips("maand")) + "</div>" +
       (state.errors.doelen ? errBox("doelen") : mGoalCards(goals, qIds, q)) + "</section>";
     h += '<div class="mrow2">' + '<div class="mws">' + workSplit(m, q, allM) + "</div></div>";
@@ -4806,7 +4806,7 @@ details.fold.soft { background: var(--card); }
     if (!all.length) return '<p class="empty">Geen doelen gekoppeld aan deze maand.</p>';
     if (!shown.length) return '<p class="empty gfempty">Geen doelen met status ' + esc(f.toLowerCase()) + '. <button type="button" class="linkbtn" data-act="bgf" data-k="' + lvl + '" data-v="">Toon alle doelen</button></p>';
     var openAll = state.taken.concat(state.inbox);
-    var rij = lvl === "doelenbv"; // op Doelen: een regel per doel zoals op Jaar, openklappen geeft de hele kaart (30 dec 2026)
+    var rij = lvl === "doelenbv" || lvl === "kwartaal"; // op Doelen: een regel per doel zoals op Jaar, openklappen geeft de hele kaart (30 dec 2026)
     return '<ul class="' + (rij ? "jrx" : "dks") + '">' + shown.map(function (g) {
       var st = g.Status || "Nog niet gestart", id = idOf(g.url), sk = { "Actief": "act", "Nog niet gestart": "nng", "Behaald": "beh" }[st] || "nng";
       var cat = clean(g.Categorie || ""), ck = catKeyOf(cat), ckey = CAT_ICON[ck] ? ck : "other";
@@ -4850,7 +4850,7 @@ details.fold.soft { background: var(--card); }
         if (open.length) h += projTasks("g" + id, open);
       }
       if (rij) {
-        var rk = "dg" + id, per = goalLvlTag(g).replace(/<[^>]+>/g, ""), sub = [esc(cat.replace(/^\S+\s*/, "")), per].filter(Boolean).join(" \u00b7 "), getal = tgt > 0 || st === "Behaald";
+        var rk = "dg" + id, per = (lvl === "kwartaal" && tagOf ? tagOf : goalLvlTag)(g).replace(/<[^>]+>/g, ""), sub = [esc(cat.replace(/^\S+\s*/, "")), per].filter(Boolean).join(" \u00b7 "), getal = tgt > 0 || st === "Behaald";
         return '<li class="jrz ' + sk + '" data-gst="' + esc(st) + '"><details data-mfold="' + rk + '"' + ((state.mfold || {})[rk] ? " open" : "") + '><summary><span class="jrn"><b>' + esc(clean(g.Naam)) + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + '</span><span class="jrst">' + esc(st) + '</span><span class="jrd' + (late ? " late" : "") + '">' + (td ? (late ? "was " : "") + esc(short(td)) : "geen datum") + '</span><span class="jrv">' +
           (getal || tot ? '<i class="jrb"><i style="width:' + pct + '%"></i></i><span>' + (tgt > 1 && st !== "Behaald" ? "<b>" + num(cur) + "</b> van " + num(tgt) + (unit ? " " + esc(unit) : "") : getal ? pct + "%" : "<b>" + klaar + "</b> van " + tot + (tot === 1 ? " taak klaar" : " taken klaar")) + "</span>" : "<span>geen getal</span>") + '</span><i class="jrc" aria-hidden="true">\u25be</i></summary>' +
           '<div class="dk jrin" style="--pg:' + dkGroen(pct) + '"><div>' + links + '<p class="jrpas"><a href="' + pageLink(g.url) + '">Naam of details aanpassen</a></p></div>' + (h ? "<div>" + h + "</div>" : "") + "</div></details></li>";
@@ -5009,6 +5009,47 @@ details.fold.soft { background: var(--card); }
     return (bare ? "<div>" : '<section><h2>Kalender <small>deadlines, taken en afspraken</small></h2>') + (state.errors.agenda ? errBox("agenda") : "") + '<div class="mgrid">' + wd.map(function (x) { return '<span class="mh">' + x + "</span>"; }).join("") + cells + "</div>" + (bare ? "</div>" : "</section>");
   }
 
+  // Wat je vastlegde in je sessie
+  // Prioriteiten van een kwartaal staan op de kwartaalpagina zelf (callout "Kwartaal prioriteiten."), niet in een veld.
+  function prioUit(txt) {
+    var los = [], lijst = [], kaal = function (s) { return lines(s.replace(/^\s*<i>.*<\/i>\s*$/gm, "").replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, "").replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\\([^\w\s])/g, "$1")).filter(function (x) { return !/^-{3,}$/.test(x); }); };
+    txt.split("<callout").slice(1).forEach(function (c) {
+      var e = c.indexOf("</callout>"), b = c.slice(c.indexOf(">") + 1, e === -1 ? undefined : e), vet = /^\s*<b>([\s\S]*?)<\/b>/.exec(b);
+      if (/^[^>]*icon="[123]\ufe0f?\u20e3"/.test(c)) los = los.concat(vet ? kaal(vet[1]) : kaal(b).slice(0, 1)); // oude opzet: drie losse blokken met de kern vet
+      else if (/^\s*(#+\s*)?(<b>|\*\*)?\s*Kwartaal\s*prioriteiten/i.test(b)) lijst = lijst.concat(kaal(b).slice(1));
+    });
+    var uit = los.length ? los : lijst;
+    return uit.slice(0, 5);
+  }
+  function loadPrio(q) {
+    state.prio = state.prio || {};
+    if (!q || (Array.isArray(state.prio[q.id]) && !refreshing)) return Promise.resolve();
+    return fetchPage(q.url).then(function (t) { state.prio[q.id] = prioUit(t); }, function () { if (!Array.isArray(state.prio[q.id])) state.prio[q.id] = "fout"; });
+  }
+  function afspraken(p, lv) {
+    var r = p.raw, pr = lv === "kwartaal" ? (state.prio || {})[p.id] : lv === "maand" ? lines(r.Prioriteiten) : [], niet = lines(r[lv === "jaar" ? "Bewust niet doen dit jaar" : "Bewust niet doen"]), vrij = lv === "kwartaal" ? lines(r["Vrije weken"]) : [];
+    if (Array.isArray(pr) && !pr.length && !niet.length && !vrij.length) return "";
+    var li = function (l, t) { return "<" + t + ">" + l.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</" + t + ">"; }, leeg = function (x) { return '<p class="afl">' + x + "</p>"; };
+    var vak = function (k, t, b) { return '<div class="af' + k + '"><h3>' + t + "</h3>" + b + "</div>"; }, v = [];
+    if (lv !== "jaar") v.push(vak("p", "Prioriteiten", pr === undefined ? leeg("Laden\u2026") : pr === "fout" ? leeg("Lezen lukte niet. Klik op Ververs.") : pr.length ? li(pr, "ol") : leeg("Nog niet gekozen.")));
+    v.push(vak("n", lv === "jaar" ? "Hier zeg je dit jaar nee tegen" : "Hier zeg je nee tegen", niet.length ? li(niet, "ul") : leeg("Nog niets vastgelegd.")));
+    if (lv === "kwartaal") v.push(vak("v", "Vrije weken", vrij.length ? vrij.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") : leeg("Nog niets vastgelegd.")));
+    return '<section class="afs" data-n="' + v.length + '">' + v.join("") + "</section>";
+  }
+  // Tegels op Kwartaal: wat er binnen is, wat je overhoudt en hoe je doelen ervoor staan.
+  function kwartaalTiles(q, goals) {
+    var k = state.kosten[q.start.slice(0, 4)], bezig = !k || k.loading, kost = k && !k.err && !k.loading && k.rows && k.rows.length ? kostenIn(q.start.slice(0, 4), q.start, q.end) : null, t = "";
+    if (!state.errors.omzet) {
+      var res = kost == null ? null : sums(omzetRows("kwartaal", q)).binnen - kost;
+      t = omzetTile(q, "kwartaal") + (!CONFIG.db.kosten ? "" : '<button type="button" class="d2stat mtile c-gsal" data-finlvl="kwartaal" data-goto="finance" data-date="' + q.start + '"><div class="k"><span class="ic">' + dI("list") + "</span>Resultaat " + esc(q.naam) + '</div><div class="v">' + (res == null ? (bezig ? "\u2026" : "\u2013") : eur(res)) + '</div><div class="ovk" style="margin-top:6px">' + (res != null ? "omzet min " + eur(kost) + " kosten" : bezig ? "kosten laden" : "nog geen kosten bekend") + "</div></button>");
+    }
+    if (!state.errors.doelen) {
+      var n = function (s) { return goals.filter(function (g) { return (g.Status || "Nog niet gestart") === s; }).length; }, b = n("Behaald"), a = n("Actief"), w = n("Nog niet gestart");
+      t += '<button type="button" class="d2stat mtile c-gbeh" data-tjump="1" data-act="bgf" data-k="kwartaal" data-v=""><div class="k"><span class="ic">' + dI("star") + '</span>Kwartaaldoelen</div><div class="v">' + (goals.length ? "<i></i>" + b + "<small>van " + goals.length + " behaald</small>" : "0<small>doelen</small>") + '</div><div class="ovk" style="margin-top:6px">' + (goals.length ? a + " actief" + (w ? " \u00b7 " + w + " nog niet gestart" : "") : "nog niet gekozen") + "</div></button>";
+    }
+    return t ? '<div class="d2stats mtiles" data-sv="a" style="--tc:' + (t.split("<button").length - 1) + '">' + t + "</div>" : "";
+  }
+
   // ---------- Kwartaal ----------
   function viewKwartaal() {
     var a = state.anchor, q = quarterAt(a), t = todayISO();
@@ -5019,8 +5060,8 @@ details.fold.soft { background: var(--card); }
     var months = monthsIn(q);
     var qLinked = rel(q.raw["Doelen dit kwartaal"]);
     var qGoals = state.doelen.filter(function (g) { return g.Status !== "Gestopt" && (qLinked.indexOf(idOf(g.url)) !== -1 || has(g.Kwartaal, q.id)); });
-    if (!state.errors.doelen) state.mTiles = mGoalTiles(qGoals, "kwartaal");
-    h += quarterClose(q, qGoals);
+    state.mTiles = kwartaalTiles(q, qGoals);
+    h += afspraken(q, "kwartaal") + quarterClose(q, qGoals);
     // Een doel hoort bij de maand waaraan het in Notion hangt (veld Maand, bij meerdere de laatste in dit kwartaal);
     // zonder maand telt de maand van de streefdatum.
     var monthOfGoal = function (g) {
@@ -5034,6 +5075,7 @@ details.fold.soft { background: var(--card); }
     if (state.errors.doelen) h += errBox("doelen");
     else if (!qGoals.length) h += emptyCard({ db: "doelen", title: "Nog geen kwartaaldoelen", what: "Hier komen de doelen voor dit kwartaal, met per doel de maand waarin je eraan werkt.", how: "Dit vult zich vanzelf zodra je je kwartaaldoelen kiest samen met je AI-agent. Zeg tegen je AI-agent:", cmd: "kwartaalsessie Q" + quarterOf(a) });
     else {
+      h += '<div class="jr jrdl kwd"><div class="jrf">' + mGoalCards(qGoals, null, null, "kwartaal", tagOf) + "</div></div>";
       var rest = qGoals.filter(function (g) { return !monthOfGoal(g) && g.Status !== "Behaald"; });
       if (rest.length) h += '<div class="qnomonth"><b>' + rest.length + (rest.length === 1 ? " doel hangt" : " doelen hangen") + " nog niet aan een maand.</b> Kies de maand, dan staat het doel ook op dat maandbord." +
         '<ul class="qlink">' + rest.map(function (g) {
@@ -5042,7 +5084,6 @@ details.fold.soft { background: var(--card); }
             return '<button type="button" class="mschip" data-act="goalmonth" data-g="' + gid + '" data-m="' + m.id + '"' + (bz || m.end < t ? " disabled" : "") + ">" + esc(cap(fmt(m.start, { month: "long" }))) + "</button>";
           }).join("") + "</span></li>";
         }).join("") + "</ul></div>";
-      h += mGoalCards(qGoals, null, null, "kwartaal", tagOf);
     }
     h += "</section>";
     h += quarterMonths(q, months);
@@ -5202,7 +5243,7 @@ details.fold.soft { background: var(--card); }
         (l.length ? '<ul class="jrl">' + l.map(jrRij).join("") + "</ul>" : '<p class="jrleeg">' + (basis.length ? "Geen doelen met deze status." : "Nog geen doelen onder deze Big Vision.") + "</p>") + "</div>";
     };
     var chips = '<div class="hscope gfchips" role="group" aria-label="Toon doelen met status">' + BVF.map(function (o) { return '<button type="button" data-act="bvf" data-k="all" data-v="' + o[0] + '" aria-pressed="' + (gF === o[0] || (o[0] === "alles" && !isFlat(gF))) + '">' + o[1] + "</button>"; }).join("") + "</div>";
-    h += jaarKwartalen(j);
+    h += jaarKwartalen(j) + afspraken(j, "jaar");
     h += '<section class="gsec mgsec ybv"><div class="hhead"><h2>Big Visions en jaardoelen</h2>' + chips + "</div>" + (state.errors.doelen ? errBox("doelen") : "");
     h += vis.map(function (v) {
       var vid = idOf(v.url), vg = goals.filter(function (g) { return has(g["Big Vision"], vid); });
@@ -6924,7 +6965,7 @@ details.fold.soft { background: var(--card); }
       if (state.level === "jaar") return Promise.all([loadKosten(y), (typeof loadOpenInv === "function" ? loadOpenInv() : null)]);
       if (state.level === "doelen") { var gq3 = quarterAt(todayISO()); return gq3 && (state.gewoontes || []).length ? loadHabitsChunked(habitWeeks(gq3).filter(function (w) { return w.start <= todayISO(); })) : null; }
       if (state.level === "gewoontes") { var gp2 = gewPeriod(state.anchor); return gp2 ? loadHabitsChunked(habitWeeks(gp2).filter(function (w) { return w.start <= todayISO(); })) : null; }
-      if (state.level === "kwartaal") { var qq = quarterAt(state.anchor); return qq ? Promise.all(monthsIn(qq).filter(function (m) { return m.start <= todayISO(); }).map(loadDoneMonth).concat([loadKosten(y), (typeof loadOpenInv === "function" ? loadOpenInv() : null)])) : null; }
+      if (state.level === "kwartaal") { var qq = quarterAt(state.anchor); return qq ? Promise.all(monthsIn(qq).filter(function (m) { return m.start <= todayISO(); }).map(loadDoneMonth).concat([loadPrio(qq), loadKosten(y), (typeof loadOpenInv === "function" ? loadOpenInv() : null)])) : null; }
     });
   }
   document.addEventListener("toggle", function (e) { var el = e.target; if (el && el.hasAttribute && el.hasAttribute("data-kcopen")) { state.kcOpen = state.kcOpen || {}; state.kcOpen[el.getAttribute("data-kcopen")] = el.open; } if (el && el.getAttribute && el.getAttribute("data-maopen") !== null && el.getAttribute("data-maopen") !== undefined && el.hasAttribute("data-maopen")) { state.maOpen = state.maOpen || {}; state.maOpen[el.getAttribute("data-maopen")] = el.open; } if (el && el.getAttribute && el.getAttribute("data-mfold")) { state.mfold = state.mfold || {}; state.mfold[el.getAttribute("data-mfold")] = el.open; } }, true);
@@ -11494,6 +11535,11 @@ html[data-theme="dark"] .sesknop{background:#8B4F8C;color:#fff}
 
 html:root #main .fxtab2 .qnow{display:inline-block!important;width:auto!important;height:auto!important;min-width:0;padding:2px 8px!important;border-radius:99px!important;font-size:11px;line-height:1.3;white-space:nowrap}
 /* ---------- Je vier kwartalen op Jaar ---------- */
+html[data-stijl]:root body #main .afs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin:14px 0 20px!important;padding:18px 24px!important;border:0!important;border-radius:14px!important;background:var(--d2card,var(--st))!important;box-shadow:var(--tegel,var(--pc-schaduw))!important;color:var(--d2ink);font:400 14.5px/1.5 var(--fx-b),sans-serif}
+html[data-stijl]:root body #main .afs[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-stijl]:root body #main .afs[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+html[data-stijl]:root body #main .afs h3{margin:0 0 6px!important;padding:0!important;border:0!important;font:600 14.5px/1.4 var(--fx-b),sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--d2ink)!important}
+#main .afs>div{min-width:0;overflow-wrap:anywhere}#main .afs ol,#main .afs ul{margin:0;padding:0 0 0 20px}#main .afs ul{list-style:"\2715\00a0\00a0"}#main .afs li{margin:0 0 3px;padding:0}#main .afs li::marker{color:var(--d2mut)}#main .afs p{margin:0 0 3px;font-size:14.5px}#main .afs .afl{color:var(--d2mut)}
+@media(max-width:860px){html[data-stijl]:root body #main .afs,html[data-stijl]:root body #main .afs[data-n="2"]{grid-template-columns:minmax(0,1fr);padding:16px 18px!important}}
 #main .jkb{margin:22px 0 8px;font-family:var(--fx-b),sans-serif;color:var(--d2ink)}#main .jkh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;margin-bottom:12px}#main .jkh h2{margin:0!important}
 html:root #main .jkw{padding:6px 0;border:0!important;background:none!important;color:var(--d2mut)!important;font:400 15px/1.4 var(--fx-b),sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}#main .jkw b{font-weight:600;color:var(--d2ink)}#main .jkw:hover{text-decoration:underline}
 #main .jkg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 10px}
